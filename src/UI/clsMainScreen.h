@@ -238,8 +238,8 @@ public:
 
         if (MainMenueOption == enMainMenueOptions::eExit)
             break;
-    }
-    }
+        }
+    
     }
 
 };
