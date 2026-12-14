@@ -1,4 +1,4 @@
-﻿#pragma once
+#pragma once
 #include <iostream>
 #include <string>
 #include "clsPerson.h"
@@ -42,7 +42,7 @@ private:
 
     }
 
-    static string _ConverClientObjectToLine(clsBankClient Client, string Seperator = "#//#")
+    static string _ConvertClientObjectToLine(clsBankClient Client, string Seperator = "#//#")
     {
 
         string stClientRecord = "";
@@ -104,7 +104,7 @@ private:
                 if (C.MarkedForDeleted() == false)
                 {
 
-                    DataLine = _ConverClientObjectToLine(C);
+                    DataLine = _ConvertClientObjectToLine(C);
                     MyFile << DataLine << endl;
 
                 }
@@ -139,7 +139,7 @@ private:
     void _AddNew()
     {
 
-        _AddDataLineToFile(_ConverClientObjectToLine(*this));
+        _AddDataLineToFile(_ConvertClientObjectToLine(*this));
     }
 
     void _AddDataLineToFile(string  stDataLine)
@@ -180,7 +180,7 @@ private:
 
     }
 
-    string _PrepareTransferLogRecord(float Amount, clsBankClient DestinationClient, string UserName, string Seperator = "#//#")
+    string _PrepareTransferLogRecord(double  Amount, clsBankClient DestinationClient, string UserName, string Seperator = "#//#")
     {
         string TransferLogRecord = "";
         TransferLogRecord += clsDate::GetSystemDateTimeString() + Seperator;
@@ -193,7 +193,7 @@ private:
         return TransferLogRecord;
     }
 
-    void _RegisterTransferLog(float Amount, clsBankClient DestinationClient, string UserName)
+    void _RegisterTransferLog(double  Amount, clsBankClient DestinationClient, string UserName)
 
     {
 
