@@ -1,4 +1,4 @@
-﻿#pragma once
+#pragma once
 #include <iostream>
 #include "clsScreen.h"
 #include "clsInputValidate.h"
@@ -52,7 +52,6 @@ private:
         cout << "\t\t\t  Press any key to return to the Main Menu...";
 
         system("pause>0");
-        ShowMainMenue();
     }
 
     static void _ShowAllClientsScreen()
@@ -212,7 +211,8 @@ public:
 
     static void ShowMainMenue()
     {
-
+        while (true)
+        {
         system("cls");
         _DrawScreenHeader("MAIN MENU");
 
@@ -232,7 +232,14 @@ public:
         cout << "\t\t\t|                                                              |\n";
         cout << "\t\t\t+--------------------------------------------------------------+\n";
 
-        _PerfromMainMenueOption((enMainMenueOptions)_ReadMainMenueOption());
+        enMainMenueOptions MainMenueOption = (enMainMenueOptions)_ReadMainMenueOption();
+
+        _PerfromMainMenueOption(MainMenueOption);
+
+        if (MainMenueOption == enMainMenueOptions::eExit)
+            break;
+    }
+    }
     }
 
 };
